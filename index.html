@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nitesh Kumar — BCA student, web developer, hardware and electronics enthusiast, and networking learner based in Raipur, India.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Nitesh Kumar | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f0f6fc;
+      --text: #172338;
+      --muted: #607086;
+      --line: #dce6f0;
+      --blue: #087fc1;
+      --blue-dark: #075985;
+      --navy: #0b1220;
+      --shadow: 0 14px 40px rgba(20, 43, 75, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      font-family: Inter, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+    }
+    a { color: inherit; }
+    .nav {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: auto; min-height: 68px; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: -.5px; text-decoration: none; font-size: 19px; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: #42536a; font-size: 13px; font-weight: 700; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(8,127,193,.2), transparent 30%),
+                  linear-gradient(130deg, #0b1220 0%, #12243b 58%, #123d5a 100%);
+      color: white; padding: 82px 24px 88px; overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1080px; margin: auto; display: grid; grid-template-columns: 1.35fr .8fr;
+      align-items: center; gap: 54px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: #a9ddf7;
+      border: 1px solid rgba(169,221,247,.28); background: rgba(169,221,247,.08);
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 750;
+      letter-spacing: .4px; margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #45d6a5; }
+    .hero h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.08; letter-spacing: -2px; margin-bottom: 14px; }
+    .hero h1 span { color: #64c5f2; }
+    .typing-line { min-height: 34px; font-size: clamp(17px, 2.4vw, 22px); color: #c4e9fb; font-weight: 650; margin-bottom: 17px; }
+    .cursor { display: inline-block; width: 2px; height: 22px; background: #64c5f2; vertical-align: -4px; animation: blink .8s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-copy { max-width: 650px; color: #c5d1df; font-size: 15px; margin-bottom: 27px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 9px; text-decoration: none; font-size: 13px;
+      font-weight: 750; transition: transform .2s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: #1598d5; color: white; box-shadow: 0 8px 22px rgba(21,152,213,.22); }
+    .btn-primary:hover { background: #087fc1; }
+    .btn-outline { color: white; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.05); }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+    .portrait-wrap { justify-self: center; position: relative; width: min(300px, 70vw); aspect-ratio: 1; }
+    .portrait-wrap::before {
+      content: ""; position: absolute; inset: -13px; border: 1px solid rgba(100,197,242,.35);
+      border-radius: 50%; transform: rotate(-12deg);
+    }
+    .portrait {
+      width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 32%;
+      border-radius: 50%; border: 7px solid rgba(255,255,255,.12);
+      box-shadow: 0 25px 65px rgba(0,0,0,.35); filter: grayscale(100%);
+    }
+    .container { max-width: 1080px; margin: 42px auto; padding: 0 24px; }
+    .section {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px; margin-bottom: 24px; box-shadow: var(--shadow);
+    }
+    .section-heading { margin-bottom: 21px; }
+    .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 850; }
+    h2 { color: var(--text); font-size: 24px; letter-spacing: -.5px; margin-top: 3px; }
+    .section-intro { color: var(--muted); font-size: 14px; max-width: 760px; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 25px; align-items: start; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fact { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+    .fact strong { display: block; font-size: 12px; color: var(--text); }
+    .fact span { color: var(--muted); font-size: 12px; }
+    .timeline { display: grid; gap: 20px; }
+    .timeline-item { border-left: 2px solid #8bcff0; padding: 1px 0 2px 19px; position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #e5f5fd; }
+    .timeline-item h3, .card h3 { font-size: 16px; color: var(--text); margin-bottom: 3px; }
+    .meta { color: var(--blue-dark); font-size: 12px; font-weight: 750; margin-bottom: 6px; }
+    .timeline-item p, .card p { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
+    .card { padding: 19px; background: linear-gradient(145deg, #fbfdff, #f3f8fd); border: 1px solid var(--line); border-radius: 13px; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(20,43,75,.08); }
+    .tag { display: inline-block; margin-top: 12px; background: #e1f3fc; color: #086b9f; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 750; }
+    .skills-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+    .skill-group h3 { font-size: 14px; margin-bottom: 11px; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { padding: 7px 11px; background: #f0f6fb; border: 1px solid #dce8f2; border-radius: 8px; color: #34465d; font-size: 12px; font-weight: 650; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    .subheading { font-size: 15px; margin-bottom: 10px; }
+    .clean-list { list-style: none; }
+    .clean-list li { padding: 9px 0; border-bottom: 1px solid #edf2f7; color: var(--muted); font-size: 13px; }
+    .clean-list li:last-child { border-bottom: 0; }
+    .clean-list strong { color: var(--text); }
+    .contact-panel { background: linear-gradient(125deg, #0b1220, #123d5a); color: white; border: 0; }
+    .contact-panel h2 { color: white; }
+    .contact-panel .section-kicker { color: #80d5fb; }
+    .contact-panel .section-intro { color: #c5d1df; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 20px; }
+    footer { text-align: center; padding: 26px 20px; color: #718096; font-size: 12px; }
+    footer a { color: var(--blue-dark); text-decoration: none; font-weight: 700; }
+    @media (max-width: 760px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .nav-links { justify-content: flex-start; gap: 10px 17px; }
+      .hero { padding: 58px 22px 66px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 38px; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .actions { justify-content: center; }
+      .portrait-wrap { grid-row: 1; width: min(230px, 62vw); }
+      .about-grid, .two-col, .skills-groups { grid-template-columns: 1fr; }
+      .container { margin: 25px auto; padding: 0 15px; }
+      .section { padding: 22px 19px; margin-bottom: 17px; }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .quick-facts { grid-template-columns: 1fr 1fr; }
+      .nav-links a { font-size: 12px; }
+      .brand { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home">Nitesh Kumar<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+        <a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">RAIPUR, CHHATTISGARH, INDIA</div>
+        <h1>Hi, I'm <span id="name-text"></span><span class="cursor"></span></h1>
+        <div class="typing-line">I am a <span id="typed-text"></span><span class="cursor" aria-hidden="true"></span></div>
+        <p class="hero-copy">Aspiring technology professional pursuing BCA at Parul University, with practical interests in web development, computer hardware, electronics, technical support, digital operations and networking.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:kniteshpan2005@gmail.com">✉ Email Me</a>
+          <a class="btn btn-outline" href="#projects">Explore Projects ↓</a>
+          <a class="btn btn-outline" href="https://github.com/knitesh05" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/niteshk0" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-outline" href="https://x.com/mr_niteshk" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="assets/profile.jpg" alt="Portrait of Nitesh Kumar">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" id="about">
+      <div class="section-heading"><div class="section-kicker">Introduction</div><h2>Professional Summary</h2></div>
+      <div class="about-grid">
+        <p class="section-intro">Aspiring Technology Professional with practical knowledge of computer hardware, software applications, electronics repair, technical support, digital tools and basic programming. Certified in BCC (Basic Computer Course), Software Development, Customer Service, Finance, Insurance, Drone Technology, Solar Panel Installation and Professional Communication Skills. Known for problem-solving, a quick-learning attitude and continuous skill development.</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>Current Study</strong><span>Bachelor of Computer Applications</span></div>
+          <div class="fact"><strong>University</strong><span>Parul University</span></div>
+          <div class="fact"><strong>Location</strong><span>Raipur, Chhattisgarh</span></div>
+          <div class="fact"><strong>Interests</strong><span>Software, Hardware & Networks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-heading"><div class="section-kicker">Career Journey</div><h2>Work Experience</h2></div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <h3>Data Analyst Intern</h3><div class="meta">Sysslan IT Solutions (Remote) | 03/2026 – 05/2026</div>
+          <p>Assisted in data collection, data entry and report preparation using Microsoft Excel and Microsoft Word while maintaining accurate records and supporting data analysis tasks.</p>
+        </article>
+        <article class="timeline-item">
+          <h3>CSC Center Operator</h3><div class="meta">Maa Banjari – Birgaon, Raipur | 01/2026 – Current</div>
+          <p>Assisted customers with online government services, document processing, form filling, digital payments and technical support while ensuring accurate data entry and customer satisfaction.</p>
+        </article>
+        <article class="timeline-item">
+          <h3>Hiring and Recruiting Manager</h3><div class="meta">Self Employed Services – Raipur, India (Remote) | 07/2025 – 01/2026</div>
+          <p>Managed recruitment and workforce coordination for fabrication projects, including candidate selection, task allocation and team supervision to support project execution.</p>
+        </article>
+        <article class="timeline-item">
+          <h3>Electrical &amp; Electronics Repair Technician</h3><div class="meta">Maa Banjari &amp; Power Electronics / Self-Employed – Raipur | 04/2020 – Current</div>
+          <p>Performed electronics repair, soldering, circuit troubleshooting, component replacement, PCB assembly and residential/commercial electrical wiring installation and maintenance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading"><div class="section-kicker">Selected Work</div><h2>Projects &amp; Practical Labs</h2></div>
+      <div class="grid">
+        <article class="card"><h3>CG-Animal Support</h3><p>A community-focused web initiative designed to assist and connect animal welfare and support resources across Chhattisgarh.</p><span class="tag">Web Development</span></article>
+        <article class="card"><h3>CSC Photo Maker</h3><p>A practical digital utility tool built to simplify passport photo formatting and sizing for Common Service Center workflows.</p><span class="tag">Utility Tool</span></article>
+        <article class="card"><h3>Data Analysis &amp; Reporting</h3><p>Structured data cleaning, entry and analytical reporting projects developed using Microsoft Excel and data management tools.</p><span class="tag">Data Analysis</span></article>
+        <article class="card"><h3>Cisco Packet Tracer Labs</h3><p>Simulated network topologies, IP addressing and router/switch configurations using Cisco Packet Tracer 9.0.</p><span class="tag">Networking</span></article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-heading"><div class="section-kicker">Capabilities</div><h2>Technical &amp; Software Skills</h2></div>
+      <div class="skills-groups">
+        <div class="skill-group"><h3>Development &amp; Programming</h3><div class="skills-wrap"><span class="skill">HTML &amp; CSS</span><span class="skill">JavaScript</span><span class="skill">C++</span><span class="skill">Visual Studio Code</span><span class="skill">Visual Studio 2022</span></div></div>
+        <div class="skill-group"><h3>IT &amp; Networking</h3><div class="skills-wrap"><span class="skill">Cisco Packet Tracer</span><span class="skill">Windows OS</span><span class="skill">Software Installation</span><span class="skill">Technical Support</span></div></div>
+        <div class="skill-group"><h3>Hardware &amp; Electronics</h3><div class="skills-wrap"><span class="skill">Computer Hardware Assembly</span><span class="skill">Electronics &amp; PCB Repair</span><span class="skill">Solar Manufacturing</span></div></div>
+        <div class="skill-group"><h3>Office &amp; Digital Operations</h3><div class="skills-wrap"><span class="skill">MS Excel</span><span class="skill">MS Word</span><span class="skill">PowerPoint</span><span class="skill">CSC Services</span><span class="skill">Document Verification</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-heading"><div class="section-kicker">Academic Background</div><h2>Education</h2></div>
+      <div class="timeline">
+        <article class="timeline-item"><h3>Bachelor of Computer Applications (BCA)</h3><div class="meta">Parul University – Vadodara, Gujarat | Expected 08/2028</div><p>Focusing on Web Development, Programming Fundamentals (C++, JavaScript), Computer Networks and Software Engineering.</p></article>
+        <article class="timeline-item"><h3>Higher Secondary (12th – PCM)</h3><div class="meta">Advani Oerlikon Govt High Sec School – Bhanpuri, Raipur | 05/2025</div><p>Completed higher secondary education with Physics, Chemistry and Mathematics.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="section-heading"><div class="section-kicker">Credentials</div><h2>Certifications &amp; Languages</h2></div>
+      <div class="two-col">
+        <div><h3 class="subheading">Key Certifications</h3><ul class="clean-list">
+          <li><strong>Microsoft Learn:</strong> Intro to RAG Concepts Badge</li>
+          <li><strong>MyGov India:</strong> Level 5 Change Maker (118,300+ Points)</li>
+          <li><strong>BCC:</strong> Basic Computer Course &amp; Software Development</li>
+          <li><strong>Domain Certifications:</strong> Drone Technology &amp; Solar Panel Installation</li>
+          <li><strong>Finance &amp; Service:</strong> Customer Care Executive &amp; Finance For All</li>
+        </ul></div>
+        <div><h3 class="subheading">Languages Known</h3><ul class="clean-list">
+          <li><strong>Hindi:</strong> Advanced (C1)</li>
+          <li><strong>English:</strong> Intermediate (B1)</li>
+          <li><strong>Gujarati:</strong> Beginner (A1)</li>
+          <li><strong>Tamil:</strong> Beginner (A1)</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="section contact-panel" id="contact">
+      <div class="section-heading"><div class="section-kicker">Get In Touch</div><h2>Let's Connect</h2></div>
+      <p class="section-intro">Have an opportunity, project idea or professional query? Feel free to get in touch by email or connect through my professional profiles.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kniteshpan2005%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a>
+        <a class="btn btn-outline" href="mailto:kniteshpan2005@gmail.com">Use Email App</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/niteshk0" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn btn-outline" href="https://x.com/mr_niteshk" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a>
+        <a class="btn btn-outline" href="https://github.com/knitesh05" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Nitesh Kumar · Raipur, Chhattisgarh · <a href="mailto:kniteshpan2005@gmail.com">kniteshpan2005@gmail.com</a></footer>
+
+  <script>
+    const words = [
+      "BCA Student @ Parul University",
+      "Web Developer (HTML, CSS, JS)",
+      "Hardware & Electronics Technician",
+      "Data Analyst & CSC Operator",
+      "Networking Enthusiast"
+    ];
+    const typedText = document.getElementById("typed-text");
+    let wordIndex = 0, charIndex = 0, deleting = false;
+
+    function typeEffect() {
+      const word = words[wordIndex];
+      typedText.textContent = deleting
+        ? word.substring(0, charIndex - 1)
+        : word.substring(0, charIndex + 1);
+      charIndex += deleting ? -1 : 1;
+
+      let delay = deleting ? 38 : 82;
+      if (!deleting && charIndex === word.length) {
+        deleting = true;
+        delay = 1350;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 350;
+      }
+      window.setTimeout(typeEffect, delay);
+    }
+
+    // Name Typing Animation
+const myName = "Nitesh Kumar";
+const nameText = document.getElementById("name-text");
+
+let nameIndex = 0;
+let nameDeleting = false;
+
+function nameEffect() {
+    if (!nameDeleting) {
+        nameText.textContent = myName.substring(0, nameIndex + 1);
+        nameIndex++;
+
+        if (nameIndex === myName.length) {
+            nameDeleting = true;
+            setTimeout(nameEffect, 1800);
+            return;
+        }
+    } else {
+        nameText.textContent = myName.substring(0, nameIndex - 1);
+        nameIndex--;
+
+        if (nameIndex === 0) {
+            nameDeleting = false;
+        }
+    }
+
+    setTimeout(nameEffect, nameDeleting ? 100 : 150);
+}
+
+nameEffect();
+
+    typeEffect();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sections = document.querySelectorAll("main section[id]");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
