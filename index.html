@@ -2,359 +2,384 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nitesh Kumar — UG student, web developer, hardware and electronics enthusiast, and networking learner based in Raipur, India.">
-  <meta name="theme-color" content="#0b1220">
-  <title>Nitesh Kumar | Portfolio</title>
-  <style>
-    :root {
-      --bg: #f5f8fc;
-      --surface: #ffffff;
-      --surface-soft: #f0f6fc;
-      --text: #172338;
-      --muted: #607086;
-      --line: #dce6f0;
-      --blue: #087fc1;
-      --blue-dark: #075985;
-      --navy: #0b1220;
-      --shadow: 0 14px 40px rgba(20, 43, 75, .08);
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
-    body {
-      font-family: Inter, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.7;
-    }
-    a { color: inherit; }
-    .nav {
-      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94);
-      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      max-width: 1120px; margin: auto; min-height: 68px; padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .brand { font-weight: 800; letter-spacing: -.5px; text-decoration: none; font-size: 19px; }
-    .brand span { color: var(--blue); }
-    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 22px; flex-wrap: wrap; }
-    .nav-links a { color: #42536a; font-size: 13px; font-weight: 700; text-decoration: none; transition: color .2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
-    .hero {
-      background: radial-gradient(circle at 85% 15%, rgba(8,127,193,.2), transparent 30%),
-                  linear-gradient(130deg, #0b1220 0%, #12243b 58%, #123d5a 100%);
-      color: white; padding: 82px 24px 88px; overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1080px; margin: auto; display: grid; grid-template-columns: 1.35fr .8fr;
-      align-items: center; gap: 54px;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; color: #a9ddf7;
-      border: 1px solid rgba(169,221,247,.28); background: rgba(169,221,247,.08);
-      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 750;
-      letter-spacing: .4px; margin-bottom: 20px;
-    }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #45d6a5; }
-    .hero h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.08; letter-spacing: -2px; margin-bottom: 14px; }
-    .hero h1 span { color: #64c5f2; }
-    .typing-line { min-height: 34px; font-size: clamp(17px, 2.4vw, 22px); color: #c4e9fb; font-weight: 650; margin-bottom: 17px; }
-    .cursor { display: inline-block; width: 2px; height: 22px; background: #64c5f2; vertical-align: -4px; animation: blink .8s steps(2) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .hero-copy { max-width: 650px; color: #c5d1df; font-size: 15px; margin-bottom: 27px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 9px; text-decoration: none; font-size: 13px;
-      font-weight: 750; transition: transform .2s, background .2s, border-color .2s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary { background: #1598d5; color: white; box-shadow: 0 8px 22px rgba(21,152,213,.22); }
-    .btn-primary:hover { background: #087fc1; }
-    .btn-outline { color: white; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.05); }
-    .btn-outline:hover { background: rgba(255,255,255,.12); }
-    .portrait-wrap { justify-self: center; position: relative; width: min(300px, 70vw); aspect-ratio: 1; }
-    .portrait-wrap::before {
-      content: ""; position: absolute; inset: -13px; border: 1px solid rgba(100,197,242,.35);
-      border-radius: 50%; transform: rotate(-12deg);
-    }
-    .portrait {
-      width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 32%;
-      border-radius: 50%; border: 7px solid rgba(255,255,255,.12);
-      box-shadow: 0 25px 65px rgba(0,0,0,.35); filter: grayscale(100%);
-    }
-    .container { max-width: 1080px; margin: 42px auto; padding: 0 24px; }
-    .section {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px; margin-bottom: 24px; box-shadow: var(--shadow);
-    }
-    .section-heading { margin-bottom: 21px; }
-    .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 850; }
-    h2 { color: var(--text); font-size: 24px; letter-spacing: -.5px; margin-top: 3px; }
-    .section-intro { color: var(--muted); font-size: 14px; max-width: 760px; }
-    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 25px; align-items: start; }
-    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .fact { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
-    .fact strong { display: block; font-size: 12px; color: var(--text); }
-    .fact span { color: var(--muted); font-size: 12px; }
-    .timeline { display: grid; gap: 20px; }
-    .timeline-item { border-left: 2px solid #8bcff0; padding: 1px 0 2px 19px; position: relative; }
-    .timeline-item::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #e5f5fd; }
-    .timeline-item h3, .card h3 { font-size: 16px; color: var(--text); margin-bottom: 3px; }
-    .meta { color: var(--blue-dark); font-size: 12px; font-weight: 750; margin-bottom: 6px; }
-    .timeline-item p, .card p { color: var(--muted); font-size: 13px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
-    .card { padding: 19px; background: linear-gradient(145deg, #fbfdff, #f3f8fd); border: 1px solid var(--line); border-radius: 13px; transition: transform .2s, box-shadow .2s; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(20,43,75,.08); }
-    .tag { display: inline-block; margin-top: 12px; background: #e1f3fc; color: #086b9f; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 750; }
-    .skills-groups { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
-    .skill-group h3 { font-size: 14px; margin-bottom: 11px; }
-    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill { padding: 7px 11px; background: #f0f6fb; border: 1px solid #dce8f2; border-radius: 8px; color: #34465d; font-size: 12px; font-weight: 650; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-    .subheading { font-size: 15px; margin-bottom: 10px; }
-    .clean-list { list-style: none; }
-    .clean-list li { padding: 9px 0; border-bottom: 1px solid #edf2f7; color: var(--muted); font-size: 13px; }
-    .clean-list li:last-child { border-bottom: 0; }
-    .clean-list strong { color: var(--text); }
-    .contact-panel { background: linear-gradient(125deg, #0b1220, #123d5a); color: white; border: 0; }
-    .contact-panel h2 { color: white; }
-    .contact-panel .section-kicker { color: #80d5fb; }
-    .contact-panel .section-intro { color: #c5d1df; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 20px; }
-    footer { text-align: center; padding: 26px 20px; color: #718096; font-size: 12px; }
-    footer a { color: var(--blue-dark); text-decoration: none; font-weight: 700; }
-    @media (max-width: 760px) {
-      .nav-inner { align-items: flex-start; flex-direction: column; gap: 9px; }
-      .nav-links { justify-content: flex-start; gap: 10px 17px; }
-      .hero { padding: 58px 22px 66px; }
-      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 38px; }
-      .hero-copy { margin-left: auto; margin-right: auto; }
-      .actions { justify-content: center; }
-      .portrait-wrap { grid-row: 1; width: min(230px, 62vw); }
-      .about-grid, .two-col, .skills-groups { grid-template-columns: 1fr; }
-      .container { margin: 25px auto; padding: 0 15px; }
-      .section { padding: 22px 19px; margin-bottom: 17px; }
-    }
-    @media (max-width: 520px) {
-      .grid { grid-template-columns: 1fr; }
-      .quick-facts { grid-template-columns: 1fr 1fr; }
-      .nav-links a { font-size: 12px; }
-      .brand { font-size: 17px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nitesh Kumar is a BCA student at Parul University with practical work in web development, Excel-based data analysis, networking, IT support and electronics repair.">
+  <meta name="theme-color" content="#0b1018">
+  <title>Nitesh Kumar | Technology Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <nav class="nav" aria-label="Main navigation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a class="brand" href="#home">Nitesh Kumar<span>.</span></a>
-      <div class="nav-links">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
-        <a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      <a class="brand" href="#home" aria-label="Nitesh Kumar, home">NK<span>.</span></a>
+      <div class="translate-control">
+        <span class="translate-label">Translate</span>
+        <div id="google_translate_element">
+          <a id="translate-fallback" href="https://translate.google.com/?sl=en" target="_blank" rel="noopener noreferrer">Open Google Translate</a>
+        </div>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Internships</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#training">Training</a>
+        <a class="nav-contact" href="#contact">Contact</a>
       </div>
     </div>
   </nav>
 
   <header class="hero" id="home">
+    <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
     <div class="hero-inner">
-      <div>
-        <div class="eyebrow">RAIPUR, CHHATTISGARH, INDIA</div>
-        <h1>Hi, I'm <span id="name-text"></span><span class="cursor"></span></h1>
-        <div class="typing-line">I am a <span id="typed-text"></span><span class="cursor" aria-hidden="true"></span></div>
-        <p class="hero-copy">Aspiring technology professional pursuing BCA at Parul University, with practical interests in web development, computer hardware, electronics, technical support, digital operations and networking.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:kniteshpan2005@gmail.com">✉ Email Me</a>
-          <a class="btn btn-outline" href="#projects">Explore Projects ↓</a>
-          <a class="btn btn-outline" href="https://github.com/knitesh05" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn btn-outline" href="https://www.linkedin.com/in/niteshk0" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="btn btn-outline" href="https://x.com/mr_niteshk" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a>
-          <a class="btn btn-outline" href="https://cg-animal-support0.onrender.com" target="_blank" rel="noopener noreferrer">CGAS ↗</a>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> BCA STUDENT · RAIPUR, INDIA</p>
+        <h1 aria-label="Nitesh Kumar"><span id="typed-name" aria-hidden="true">Nitesh Kumar</span><span class="name-period" aria-hidden="true">.</span><span class="typing-cursor name-cursor" aria-hidden="true"></span></h1>
+        <p class="hero-role"><span id="typed-text">Aspiring Web Developer</span><span class="typing-cursor" aria-hidden="true"></span></p>
+        <p class="hero-summary">Building practical skills across web development, data analysis, networking and IT support while pursuing a Bachelor of Computer Applications at Parul University.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="assets/Nitesh_Kumar_Resume.pdf" download="Nitesh_Kumar_Resume.pdf">Download Resume <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-socials" aria-label="Professional profiles">
+          <a href="mailto:kniteshpan2005@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/niteshk0" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/knitesh05" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://x.com/mr_niteshk" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="portrait-wrap">
-        <img class="portrait" src="assets/profile.jpg" alt="Portrait of Nitesh Kumar">
+      <div class="hero-portrait">
+        <div class="portrait-frame">
+          <img src="assets/profile.jpg" alt="Portrait of Nitesh Kumar" width="485" height="486">
+        </div>
+        <div class="portrait-caption"><span class="caption-mark">✳</span><span>Curious by nature.<br>Practical by design.</span></div>
       </div>
     </div>
+    <div class="hero-bottom" aria-hidden="true"><span>WEB</span><span>DATA</span><span>NETWORKS</span><span>SUPPORT</span></div>
   </header>
 
-  <main class="container">
-    <section class="section" id="about">
-      <div class="section-heading"><div class="section-kicker">Introduction</div><h2>Professional Summary</h2></div>
-      <div class="about-grid">
-        <p class="section-intro">Aspiring Technology Professional with practical knowledge of computer hardware, software applications, electronics repair, technical support, digital tools and basic programming. Certified in BCC (Basic Computer Course), Software Development, Customer Service, Finance, Insurance, Drone Technology, Solar Panel Installation and Professional Communication Skills. Known for problem-solving, a quick-learning attitude and continuous skill development.</p>
-        <div class="quick-facts">
-          <div class="fact"><strong>Current Study</strong><span>Bachelor of Computer Applications</span></div>
-          <div class="fact"><strong>University</strong><span>Parul University</span></div>
-          <div class="fact"><strong>Location</strong><span>Raipur, Chhattisgarh</span></div>
-          <div class="fact"><strong>Interests</strong><span>Software, Hardware & Networks</span></div>
+  <main id="main">
+    <section class="section about-section" id="about">
+      <div class="section-heading">
+        <p class="section-label">01 / PROFILE</p>
+        <h2>Grounded in learning.<br><span>Focused on building.</span></h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-copy">
+          <article class="text-block">
+            <h3>Professional summary</h3>
+            <p>I am a BCA student with hands-on practice in front-end development, browser-based utilities, Excel reporting and Cisco Packet Tracer. Alongside my studies, I bring experience in customer-facing digital services, computer and software support, and electronics repair. I value clear communication, careful work and learning through practical projects.</p>
+          </article>
+          <article class="text-block objective-block">
+            <h3>Career objective</h3>
+            <p>Seeking an internship or entry-level opportunity such as Software Developer Intern, Web or Front-End Developer, Python Developer, Junior Data Analyst, IT or Networking Support, or Computer Operator. I aim to apply my current foundations, contribute reliably to a team and grow through structured, real-world work.</p>
+          </article>
+        </div>
+        <aside class="profile-card" aria-label="Profile facts">
+          <p class="card-overline">AT A GLANCE</p>
+          <div class="profile-fact"><span>Currently</span><strong>BCA student</strong></div>
+          <div class="profile-fact"><span>University</span><strong>Parul University</strong></div>
+          <div class="profile-fact"><span>Based in</span><strong>Raipur, Chhattisgarh</strong></div>
+          <div class="profile-fact"><span>Graduation</span><strong>Expected Aug 2028</strong></div>
+          <div class="profile-tags"><span>Software</span><span>Data</span><span>IT support</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="section-label">02 / EXPERIENCE</p>
+          <h2>Internship records</h2>
+        </div>
+        <p class="section-intro">Grouped by organization and transcribed from the offer letters available in my records.</p>
+      </div>
+      <div class="record-note"><span class="note-icon" aria-hidden="true">i</span><p>These documents are offer or selection letters, not completion certificates. Except where noted, duration, tools used and completion status are not specified in the available records.</p></div>
+      <div class="company-grid">
+        <article class="company-card">
+          <div class="company-heading">
+            <div><p class="card-overline">6 OFFER RECORDS</p><h3>Sysslan IT Solutions</h3></div>
+            <span class="company-mark" aria-hidden="true">S</span>
+          </div>
+          <ul class="role-list">
+            <li><div><strong>Data Analyst Intern</strong><span>Offer letter · 04 Mar 2026</span><p>Existing resume lists Mar–May 2026. A train-schedule analysis report is also present in the internship folder.</p></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Web Development Intern</strong><span>Offer letter · 15 Mar 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Front-End Development Intern</strong><span>Offer letter · 05 Apr 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Android Development Intern</strong><span>Offer letter · 08 Apr 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Python Developer Intern</strong><span>Offer letter · 17 Apr 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Data Visualization Intern</strong><span>Offer letter · 29 Apr 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+          </ul>
+        </article>
+        <article class="company-card">
+          <div class="company-heading">
+            <div><p class="card-overline">4 OFFER RECORDS</p><h3>SaiKet Systems</h3></div>
+            <span class="company-mark company-mark-alt" aria-hidden="true">S</span>
+          </div>
+          <ul class="role-list">
+            <li><div><strong>Java Development Intern</strong><span>Offer letter · 22 Apr 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Full Stack Development Intern</strong><span>Offer letter · 28 Apr 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>C/C++ Development Intern</strong><span>Offer letter · 04 May 2026</span></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+            <li><div><strong>Data Visualization Intern</strong><span>Offer letter · 17 Jun 2026</span><p>The associated task-list document is headed “Business Analysis”; role title follows the offer letter.</p></div><span class="role-arrow" aria-hidden="true">↗</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="additional-work">
+        <div class="additional-work-heading">
+          <p class="card-overline">ADDITIONAL WORK EXPERIENCE</p>
+          <h3>Service, operations &amp; technical roles</h3>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-meta"><span>Jan 2026 – Current</span><span>CSC operations</span></div>
+            <h4>CSC Center Operator</h4>
+            <p class="work-employer">Maa Banjari · Birgaon, Raipur</p>
+            <p>Assist customers with online government services, document processing, form filling, digital payments and technical support, with attention to accurate data entry and customer service.</p>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><span>Jul 2025 – Jan 2026</span><span>Recruiting &amp; coordination</span></div>
+            <h4>Hiring and Recruiting Manager</h4>
+            <p class="work-employer">Self Employed Services · Raipur, remote</p>
+            <p>Coordinated recruitment and workforce needs for fabrication projects, including candidate selection, task allocation and team supervision.</p>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><span>Apr 2020 – Current</span><span>Electrical work</span></div>
+            <h4>Electrical Technician</h4>
+            <p class="work-employer">Self-employed · Raipur</p>
+            <p>Installed and maintained wiring, circuit breakers, outlets, switches and lighting in residential and commercial settings.</p>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><span>Apr 2020 – Current</span><span>Repair &amp; maintenance</span></div>
+            <h4>Electronics Repair Technician</h4>
+            <p class="work-employer">Maa Banjari &amp; Power Electronics · Self-employed · Raipur</p>
+            <p>Worked on electronics repair, soldering, circuit troubleshooting, component replacement and device maintenance.</p>
+          </article>
         </div>
       </div>
+      <p class="section-footnote">Offer dates are shown as printed in the individual letters. No separate internship duration or completion certificate was located for these roles.</p>
     </section>
 
-    <section class="section" id="experience">
-      <div class="section-heading"><div class="section-kicker">Career Journey</div><h2>Work Experience</h2></div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <h3>Data Analyst Intern</h3><div class="meta">Sysslan IT Solutions (Remote) | 03/2026 – 05/2026</div>
-          <p>Assisted in data collection, data entry and report preparation using Microsoft Excel and Microsoft Word while maintaining accurate records and supporting data analysis tasks.</p>
+    <section class="section projects-section" id="projects">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="section-label">03 / SELECTED WORK</p>
+          <h2>Projects &amp; practical labs</h2>
+        </div>
+        <p class="section-intro">A mix of working local projects, documented analysis and coursework simulations. Expand a card for scope and implementation notes.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card project-featured">
+          <div class="project-topline"><span class="project-number">01</span><span class="project-type">Web application · Node.js</span></div>
+          <h3>CG Animal Support</h3>
+          <p class="project-summary">A Chhattisgarh-focused information portal bringing animal-welfare resources and public-service links into one place.</p>
+          <div class="project-tags"><span>HTML / CSS / JS</span><span>Express</span><span>SQLite</span></div>
+          <details class="project-details">
+            <summary>Project details <span aria-hidden="true">＋</span></summary>
+            <div class="details-content">
+              <div><h4>Problem &amp; objective</h4><p>Help visitors find relevant public-service and animal-welfare information through a focused, easy-to-navigate portal.</p></div>
+              <div><h4>Features &amp; implementation</h4><p>Public information pages and official-service links, account registration and login, a user activity dashboard, and admin-facing user/activity views. The local app serves static pages from an Express server and stores application data with SQLite.</p></div>
+              <div><h4>My contribution</h4><p>Built the web interface and connected it to server routes for account access, activity logging and admin views.</p></div>
+              <div><h4>Learning outcomes</h4><p>Practised client/server integration, HTTP routes, session-based authentication and database-backed features.</p></div>
+            </div>
+          </details>
+          <div class="project-actions"><a class="project-open-link" href="../CG-Animal_Support/public/index.html" target="_blank" rel="noopener noreferrer">Open website <span aria-hidden="true">↗</span></a></div>
+          <p class="project-link-note">This local page opens the landing screen. Login and dashboard features require the project server; replace this local link with the deployed URL when available.</p>
         </article>
-        <article class="timeline-item">
-          <h3>CSC Center Operator</h3><div class="meta">Maa Banjari – Birgaon, Raipur | 01/2026 – Current</div>
-          <p>Assisted customers with online government services, document processing, form filling, digital payments and technical support while ensuring accurate data entry and customer satisfaction.</p>
+
+        <article class="project-card">
+          <div class="project-topline"><span class="project-number">02</span><span class="project-type">Browser utility</span></div>
+          <h3>CSC Photo Maker</h3>
+          <p class="project-summary">A practical image-preparation tool for cropping, adjusting and arranging photos for print workflows.</p>
+          <div class="project-tags"><span>JavaScript</span><span>Canvas</span><span>Print layout</span></div>
+          <details class="project-details">
+            <summary>Project details <span aria-hidden="true">＋</span></summary>
+            <div class="details-content">
+              <div><h4>Problem &amp; objective</h4><p>Make common photo-sizing and print-sheet preparation steps available in one browser-based workflow.</p></div>
+              <div><h4>Features &amp; implementation</h4><p>Image upload, passport/square/custom crop options, zoom and rotation, background and image adjustments, border options, paper and copy settings, preview and print. The implementation uses HTML, CSS, JavaScript and the Canvas API.</p></div>
+              <div><h4>My contribution</h4><p>Created the multi-step photo editing and print-sheet workflow with interactive controls and canvas previews.</p></div>
+              <div><h4>Learning outcomes</h4><p>Practised browser file handling, image manipulation, canvas rendering and print-oriented layout calculations.</p></div>
+            </div>
+          </details>
+          <div class="project-actions"><a class="project-open-link" href="../CSC-Photo-Maker/index.html" target="_blank" rel="noopener noreferrer">Open photo maker <span aria-hidden="true">↗</span></a></div>
         </article>
-        <article class="timeline-item">
-          <h3>Hiring and Recruiting Manager</h3><div class="meta">Self Employed Services – Raipur, India (Remote) | 07/2025 – 01/2026</div>
-          <p>Managed recruitment and workforce coordination for fabrication projects, including candidate selection, task allocation and team supervision to support project execution.</p>
+
+        <article class="project-card">
+          <div class="project-topline"><span class="project-number">03</span><span class="project-type">Data analysis · Internship report</span></div>
+          <h3>Data Analysis &amp; Reporting</h3>
+          <p class="project-summary">Excel-based analysis of a train-schedule dataset, documented in a Sysslan IT Solutions internship project report.</p>
+          <div class="project-tags"><span>Microsoft Excel</span><span>Pivot tables</span><span>Data quality</span></div>
+          <details class="project-details" id="project-train">
+            <summary>Project details <span aria-hidden="true">＋</span></summary>
+            <div class="details-content">
+              <div><h4>Problem &amp; objective</h4><p>Summarize route and schedule information from a dataset reported as 186,074 records and 12 attributes, and prepare the fields for consistent analysis.</p></div>
+              <div><h4>Practical implementation</h4><p>The report documents standardizing arrival/departure times, calculating journey duration across midnight, classifying routes by distance, using pivot tables for stop counts and average distance, and checking missing values, duplicates and station order.</p></div>
+              <div><h4>Reported findings</h4><p>The report records a maximum of 118 stops and a minimum of 2 stops for example routes. It reports no missing schedule values or duplicate train records in the checks performed.</p></div>
+              <div><h4>My contribution &amp; learning</h4><p>Prepared the analysis and quality-check report using Excel formulas, sorting and pivot tables; practised spreadsheet-based data preparation and reporting.</p></div>
+            </div>
+          </details>
+          <div class="project-actions"><a class="project-open-link" href="../../ALL%20INTERNSHIP%20DATA/Internship%20fills/Sysslan%20IT%20Solutions/Data%20Analysis%20Intern/Final%20Train%20Enquiry%20System.pdf" target="_blank" rel="noopener noreferrer">Open analysis report <span aria-hidden="true">↗</span></a></div>
         </article>
-        <article class="timeline-item">
-          <h3>Electrical &amp; Electronics Repair Technician</h3><div class="meta">Maa Banjari &amp; Power Electronics / Self-Employed – Raipur | 04/2020 – Current</div>
-          <p>Performed electronics repair, soldering, circuit troubleshooting, component replacement, PCB assembly and residential/commercial electrical wiring installation and maintenance.</p>
+
+        <article class="project-card">
+          <div class="project-topline"><span class="project-number">04</span><span class="project-type">Networking · Coursework</span></div>
+          <h3>Cisco Packet Tracer Labs</h3>
+          <p class="project-summary">Hands-on network simulations, with two Packet Tracer files in the Semester 3 Computer Network assignment folder.</p>
+          <div class="project-tags"><span>Cisco Packet Tracer</span><span>Switching</span><span>IP addressing</span></div>
+          <details class="project-details">
+            <summary>Project details <span aria-hidden="true">＋</span></summary>
+            <div class="details-content">
+              <div><h4>Problem &amp; objective</h4><p>Practise network setup and configuration in a simulated environment as part of computer-network learning.</p></div>
+              <div><h4>Practical implementation</h4><p>The available coursework includes two simulation files named SwitchCN.pkt and SwitchCN1.pkt. The existing portfolio records practice with network topologies, IP addressing and router/switch configuration.</p></div>
+              <div><h4>My contribution</h4><p>Created and worked with Packet Tracer lab simulations; detailed topology notes were not present in the available files.</p></div>
+              <div><h4>Learning outcomes</h4><p>Built familiarity with visual network simulation and foundational addressing and device-configuration concepts.</p></div>
+            </div>
+          </details>
+          <div class="project-actions">
+            <a class="project-open-link" href="../Sem3/Computer%20Network%20Assignment/SwitchCN.pkt">Open SwitchCN lab <span aria-hidden="true">↗</span></a>
+            <a class="project-open-link project-open-secondary" href="../Sem3/Computer%20Network%20Assignment/SwitchCN1.pkt">Open SwitchCN1 lab <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="project-link-note">These local Packet Tracer files may download or open in the associated application.</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-topline"><span class="project-number">05</span><span class="project-type">Web development · Practical exercise</span></div>
+          <h3>Mini Online Store</h3>
+          <p class="project-summary">A small e-commerce learning project with a product list and an interactive browser-side cart.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <details class="project-details">
+            <summary>Project details <span aria-hidden="true">＋</span></summary>
+            <div class="details-content">
+              <div><h4>Problem &amp; objective</h4><p>Practise structuring a simple storefront and adding interactive shopping-cart behaviour with front-end fundamentals.</p></div>
+              <div><h4>Features &amp; implementation</h4><p>Three sample product cards, add-to-cart actions, quantity increase/decrease, item removal and a running total. Cart data is handled in page JavaScript; no payment or server-side checkout is implemented.</p></div>
+              <div><h4>My contribution</h4><p>Implemented the product display and cart interactions using HTML, CSS and JavaScript.</p></div>
+              <div><h4>Learning outcomes</h4><p>Practised DOM updates, event-driven interactions, simple in-memory state and responsive product-card layouts.</p></div>
+            </div>
+          </details>
+          <div class="project-actions"><a class="project-open-link" href="../../ALL%20INTERNSHIP%20DATA/WEB%20DEVELOPMENT%20INTERN/index.html/index.html" target="_blank" rel="noopener noreferrer">Open mini store <span aria-hidden="true">↗</span></a></div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-topline"><span class="project-number">06</span><span class="project-type">Full-stack application</span></div>
+          <h3>CPCC Student Management</h3>
+          <p class="project-summary">A student and staff management application for CPCC, with a student login page and administration workflows.</p>
+          <div class="project-tags"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Authentication</span></div>
+          <details class="project-details">
+            <summary>Project details <span aria-hidden="true">＋</span></summary>
+            <div class="details-content">
+              <div><h4>Problem &amp; objective</h4><p>Support day-to-day student, account and staff administration through a single web application.</p></div>
+              <div><h4>Features &amp; implementation</h4><p>The project documentation describes student sign-in, owner/teacher-managed accounts, staff profiles, salary and payment history, student activity records and optional email notifications. The app uses an Express server with PostgreSQL-backed records.</p></div>
+              <div><h4>My contribution</h4><p>Developed the student-management application and its student and admin-facing workflows.</p></div>
+              <div><h4>Learning outcomes</h4><p>Practised server-side routes, account access, PostgreSQL persistence, session handling and role-based workflows.</p></div>
+            </div>
+          </details>
+          <div class="project-actions"><a class="project-open-link" href="../../ALL%20INTERNSHIP%20DATA/CPCC%20Website/Upload%20_Folder/index.html" target="_blank" rel="noopener noreferrer">Open student sign-in page <span aria-hidden="true">↗</span></a></div>
+          <p class="project-link-note">This local page opens the sign-in screen. Authentication requires the project server and PostgreSQL setup; replace this local link with the deployed URL when available.</p>
         </article>
       </div>
     </section>
 
-    <section class="section" id="projects">
-      <div class="section-heading"><div class="section-kicker">Selected Work</div><h2>Projects &amp; Practical Labs</h2></div>
-      <div class="grid">
-        <article class="card"><h3>CG-Animal Support</h3><p>A community-focused web initiative designed to assist and connect animal welfare and support resources across Chhattisgarh.</p><span class="tag">Web Development</span><br><a href="https://cg-animal-support0.onrender.com" target="_blank" style="display:inline-block; margin-top:12px; padding:7px 14px; background:#0284c7; color:#ffffff; text-decoration:none; border-radius:6px; font-size:13px; font-weight:600;">Live Demo ↗</a></article>
-        <article class="card"><h3>CSC Photo Maker</h3><p>A practical digital utility tool built to simplify passport photo formatting and sizing for Common Service Center workflows.</p><span class="tag">Utility Tool</span></article>
-        <article class="card"><h3>Data Analysis &amp; Reporting</h3><p>Structured data cleaning, entry and analytical reporting projects developed using Microsoft Excel and data management tools.</p><span class="tag">Data Analysis</span></article>
-        <article class="card"><h3>Cisco Packet Tracer Labs</h3><p>Simulated network topologies, IP addressing and router/switch configurations using Cisco Packet Tracer 9.0.</p><span class="tag">Networking</span></article>
+    <section class="section skills-section" id="skills">
+      <div class="section-heading">
+        <p class="section-label">04 / CAPABILITIES</p>
+        <h2>Technical toolkit</h2>
+        <p class="section-intro">Skills below reflect the existing resume, current portfolio and code or coursework available for review. Internship offer titles are not treated as proof of proficiency.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card"><span class="skill-index">01</span><h3>Programming</h3><div class="skill-pills"><span>C++</span><span>JavaScript</span><span>Programming fundamentals</span></div></article>
+        <article class="skill-card"><span class="skill-index">02</span><h3>Web development</h3><div class="skill-pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Responsive layouts</span><span>Canvas API</span></div></article>
+        <article class="skill-card"><span class="skill-index">03</span><h3>Data analysis &amp; reporting</h3><div class="skill-pills"><span>Microsoft Excel</span><span>Data entry</span><span>Pivot tables</span><span>Spreadsheet formulas</span><span>Microsoft Word</span></div></article>
+        <article class="skill-card"><span class="skill-index">04</span><h3>Database knowledge</h3><div class="skill-pills"><span>SQLite</span><span>PostgreSQL</span><span>Application data persistence</span></div><p>Used in the CG Animal Support and CPCC applications.</p></article>
+        <article class="skill-card"><span class="skill-index">05</span><h3>Networking &amp; IT support</h3><div class="skill-pills"><span>Cisco Packet Tracer</span><span>IP addressing fundamentals</span><span>Switch/router simulation</span><span>Software installation</span><span>Windows</span></div></article>
+        <article class="skill-card"><span class="skill-index">06</span><h3>Hardware &amp; electronics</h3><div class="skill-pills"><span>Computer hardware assembly</span><span>Electronics repair</span><span>PCB assembly and repair</span><span>Circuit troubleshooting</span><span>Electrical wiring</span></div></article>
+        <article class="skill-card"><span class="skill-index">07</span><h3>Software &amp; office tools</h3><div class="skill-pills"><span>Visual Studio Code</span><span>Visual Studio 2022</span><span>Microsoft Word</span><span>Microsoft Excel</span><span>PowerPoint</span><span>WPS Office</span></div></article>
+        <article class="skill-card"><span class="skill-index">08</span><h3>Professional strengths</h3><div class="skill-pills"><span>Customer service</span><span>Problem-solving</span><span>Accurate data entry</span><span>Documentation</span><span>Continuous learning</span></div></article>
       </div>
     </section>
 
-    <section class="section" id="skills">
-      <div class="section-heading"><div class="section-kicker">Capabilities</div><h2>Technical &amp; Software Skills</h2></div>
-      <div class="skills-groups">
-        <div class="skill-group"><h3>Development &amp; Programming</h3><div class="skills-wrap"><span class="skill">HTML &amp; CSS</span><span class="skill">JavaScript</span><span class="skill">C++</span><span class="skill">Visual Studio Code</span><span class="skill">Visual Studio 2022</span></div></div>
-        <div class="skill-group"><h3>IT &amp; Networking</h3><div class="skills-wrap"><span class="skill">Cisco Packet Tracer</span><span class="skill">Windows OS</span><span class="skill">Software Installation</span><span class="skill">Technical Support</span></div></div>
-        <div class="skill-group"><h3>Hardware &amp; Electronics</h3><div class="skills-wrap"><span class="skill">Computer Hardware Assembly</span><span class="skill">Electronics &amp; PCB Repair</span><span class="skill">Solar Manufacturing</span></div></div>
-        <div class="skill-group"><h3>Office &amp; Digital Operations</h3><div class="skills-wrap"><span class="skill">MS Excel</span><span class="skill">MS Word</span><span class="skill">PowerPoint</span><span class="skill">CSC Services</span><span class="skill">Document Verification</span></div></div>
+    <section class="section education-section" id="education">
+      <div class="section-heading">
+        <p class="section-label">05 / EDUCATION</p>
+        <h2>Academic foundation</h2>
+      </div>
+      <div class="education-list">
+        <article class="education-item">
+          <div class="education-date">EXPECTED<br> AUG 2028</div>
+          <div><p class="card-overline">UNDERGRADUATE</p><h3>Bachelor of Computer Applications (BCA)</h3><p>Parul University <span class="education-place">· Vadodara, Gujarat</span></p><p class="education-detail">Current areas of study include programming fundamentals, web development, computer networks and software engineering.</p></div>
+        </article>
+        <article class="education-item">
+          <div class="education-date">COMPLETED<br> MAY 2025</div>
+          <div><p class="card-overline">HIGHER SECONDARY · PCM</p><h3>Class 12 — Physics, Chemistry &amp; Mathematics</h3><p>Advani Oerlikon Govt High Sec School <span class="education-place">· Bhanpuri, Raipur</span></p></div>
+        </article>
       </div>
     </section>
 
-    <section class="section" id="education">
-      <div class="section-heading"><div class="section-kicker">Academic Background</div><h2>Education</h2></div>
-      <div class="timeline">
-        <article class="timeline-item"><h3>Bachelor of Computer Applications (BCA)</h3><div class="meta">Parul University – Vadodara, Gujarat | Expected 08/2028</div><p>Focusing on Web Development, Programming Fundamentals (C++, JavaScript), Computer Networks and Software Engineering.</p></article>
-        <article class="timeline-item"><h3>Higher Secondary (12th – PCM)</h3><div class="meta">Advani Oerlikon Govt High Sec School – Bhanpuri, Raipur | 05/2025</div><p>Completed higher secondary education with Physics, Chemistry and Mathematics.</p></article>
+    <section class="section training-section" id="training">
+      <div class="section-heading section-heading-row">
+        <div>
+          <p class="section-label">06 / CONTINUOUS LEARNING</p>
+          <h2>Training &amp; credentials</h2>
+        </div>
+        <p class="section-intro">A factual record of the courses and appointments named in the available documents.</p>
       </div>
+      <div class="training-grid">
+        <article class="training-card">
+          <p class="card-overline">COURSES LISTED ON RESUME</p>
+          <ul class="credential-list">
+            <li><span>Customer Care Executive</span><time datetime="2025-10">Oct 2025</time></li>
+            <li><span>Finance For All</span><time datetime="2025-10">Oct 2025</time></li>
+            <li><span>Introduction to Basics of Accounting &amp; Finance</span><time datetime="2025-10">Oct 2025</time></li>
+          </ul>
+          <p class="section-footnote">The existing resume also lists BCC, Software Development, Insurance, Drone Technology, Solar Panel Installation and Professional Communication Skills; course dates and certificate scans were not available in the folders reviewed.</p>
+        </article>
+        <article class="training-card appointment-card">
+          <p class="card-overline">APPOINTMENT LETTER</p>
+          <h3>Internshala Student Partner (ISP)</h3>
+          <p class="appointment-date">18–24 Aug 2026 · Work from home/college · 2–3 hours per week</p>
+          <p>The joining letter describes student outreach for online training and internships, campaign promotion and social-media communication. It records an appointment; no completion letter was found.</p>
+        </article>
+      </div>
+      <div class="language-row"><span class="card-overline">LANGUAGES</span><p><strong>Hindi</strong> Advanced (C1) <i>·</i> <strong>English</strong> Intermediate (B1) <i>·</i> <strong>Gujarati</strong> Beginner (A1) <i>·</i> <strong>Tamil</strong> Beginner (A1)</p></div>
     </section>
 
-    <section class="section" id="certifications">
-      <div class="section-heading"><div class="section-kicker">Credentials</div><h2>Certifications &amp; Languages</h2></div>
-      <div class="two-col">
-        <div><h3 class="subheading">Key Certifications</h3><ul class="clean-list">
-          <li><strong>Microsoft Learn:</strong> Intro to RAG Concepts Badge</li>
-          <li><strong>MyGov India:</strong> Level 5 Change Maker (118,300+ Points)</li>
-          <li><strong>BCC:</strong> Basic Computer Course &amp; Software Development</li>
-          <li><strong>Domain Certifications:</strong> Drone Technology &amp; Solar Panel Installation</li>
-          <li><strong>Finance &amp; Service:</strong> Customer Care Executive &amp; Finance For All</li>
-        </ul></div>
-        <div><h3 class="subheading">Languages Known</h3><ul class="clean-list">
-          <li><strong>Hindi:</strong> Advanced (C1)</li>
-          <li><strong>English:</strong> Intermediate (B1)</li>
-          <li><strong>Gujarati:</strong> Beginner (A1)</li>
-          <li><strong>Tamil:</strong> Beginner (A1)</li>
-        </ul></div>
+    <section class="contact-section" id="contact">
+      <div class="contact-copy">
+        <p class="section-label">07 / CONTACT</p>
+        <h2>Let’s talk about<br><span>what’s next.</span></h2>
+        <p>Open to suitable internships and entry-level roles in software, web development, data analysis, IT support and networking.</p>
+        <div class="contact-links">
+          <a href="mailto:kniteshpan2005@gmail.com"><span>Email</span><strong>kniteshpan2005@gmail.com</strong><span aria-hidden="true">↗</span></a>
+          <a href="tel:+919171633919"><span>Phone</span><strong>+91 91716 33919</strong><span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/niteshk0" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/niteshk0</strong><span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/knitesh05" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/knitesh05</strong><span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="button button-primary contact-resume" href="assets/Nitesh_Kumar_Resume.pdf" download="Nitesh_Kumar_Resume.pdf">Download Resume <span aria-hidden="true">↓</span></a>
       </div>
-    </section>
-
-    <section class="section contact-panel" id="contact">
-      <div class="section-heading"><div class="section-kicker">Get In Touch</div><h2>Let's Connect</h2></div>
-      <p class="section-intro">Have an opportunity, project idea or professional query? Feel free to get in touch by email or connect through my professional profiles.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kniteshpan2005%40gmail.com" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a>
-        <a class="btn btn-outline" href="mailto:kniteshpan2005@gmail.com">Use Email App</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/niteshk0" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="btn btn-outline" href="https://x.com/mr_niteshk" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a>
-        <a class="btn btn-outline" href="https://github.com/knitesh05" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-       
-      </div>
+      <form class="contact-form" id="contact-form">
+        <p class="card-overline">SEND A MESSAGE</p>
+        <h3>Tell me what you have in mind.</h3>
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
+        <label for="contact-email">Your email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="4" placeholder="How can I help?" required></textarea>
+        <button class="button button-primary" type="submit">Open email app <span aria-hidden="true">↗</span></button>
+        <p class="form-note" id="form-note">This form opens your email app; it does not send or store information on this website.</p>
+      </form>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> Nitesh Kumar · Raipur, Chhattisgarh · <a href="mailto:kniteshpan2005@gmail.com">kniteshpan2005@gmail.com</a></footer>
-
-  <script>
-    const words = [
-      "BCA Student @ Parul University",
-      "Web Developer (HTML, CSS, JS)",
-      "Hardware & Electronics Technician",
-      "Data Analyst & CSC Operator",
-      "Networking Enthusiast"
-    ];
-    const typedText = document.getElementById("typed-text");
-    let wordIndex = 0, charIndex = 0, deleting = false;
-
-    function typeEffect() {
-      const word = words[wordIndex];
-      typedText.textContent = deleting
-        ? word.substring(0, charIndex - 1)
-        : word.substring(0, charIndex + 1);
-      charIndex += deleting ? -1 : 1;
-
-      let delay = deleting ? 38 : 82;
-      if (!deleting && charIndex === word.length) {
-        deleting = true;
-        delay = 1350;
-      } else if (deleting && charIndex === 0) {
-        deleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        delay = 350;
-      }
-      window.setTimeout(typeEffect, delay);
-    }
-
-    // Name Typing Animation
-const myName = "Nitesh Kumar";
-const nameText = document.getElementById("name-text");
-
-let nameIndex = 0;
-let nameDeleting = false;
-
-function nameEffect() {
-    if (!nameDeleting) {
-        nameText.textContent = myName.substring(0, nameIndex + 1);
-        nameIndex++;
-
-        if (nameIndex === myName.length) {
-            nameDeleting = true;
-            setTimeout(nameEffect, 1800);
-            return;
-        }
-    } else {
-        nameText.textContent = myName.substring(0, nameIndex - 1);
-        nameIndex--;
-
-        if (nameIndex === 0) {
-            nameDeleting = false;
-        }
-    }
-
-    setTimeout(nameEffect, nameDeleting ? 100 : 150);
-}
-
-nameEffect();
-
-    typeEffect();
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const navLinks = document.querySelectorAll(".nav-links a");
-    const sections = document.querySelectorAll("main section[id]");
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-          });
-        }
-      });
-    }, { rootMargin: "-25% 0px -65% 0px" });
-    sections.forEach(section => observer.observe(section));
-  </script>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home">Nitesh Kumar<span>.</span></a>
+    <p>Built with care in Raipur, India.</p>
+    <a href="#home" class="back-to-top">Back to top ↑</a>
+    <small>© <span id="year"></span> Nitesh Kumar</small>
+  </footer>
 </body>
 </html>
